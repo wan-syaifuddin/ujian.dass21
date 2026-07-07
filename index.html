@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ujian DASS-21 (Dwi-Bahasa)</title>
+    <title>Saringan DASS-21 & Profil Pengguna</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -31,6 +31,49 @@
             color: #7f8c8d;
             font-style: italic;
             margin-bottom: 30px;
+        }
+        .section-title {
+            background-color: #2c3e50;
+            color: white;
+            padding: 10px 15px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 4px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+        /* Form Peribadi Layout */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .form-group label span {
+            color: #7f8c8d;
+            font-weight: normal;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 1em;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
         }
         .instructions {
             background-color: #e8f4f8;
@@ -115,12 +158,19 @@
         }
         .btn-submit:hover {
             background-color: #3498db;
+            color: white;
+        }
+        .btn-submit:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
         }
         #result {
             margin-top: 30px;
             padding: 25px;
             border-radius: 8px;
             display: none;
+            border: 1px solid #ddd;
+            background: #fff;
         }
         .result-title {
             font-size: 1.4em;
@@ -155,7 +205,6 @@
             border-top: 1px dashed #ccc;
             padding-top: 15px;
         }
-        /* Status Colors */
         .normal { background-color: #2ecc71; }
         .mild { background-color: #f1c40f; color: #333 !important; }
         .moderate { background-color: #e67e22; }
@@ -169,25 +218,78 @@
     <h1>Saringan Kesihatan Mental (DASS-21)</h1>
     <div class="subtitle">Depression Anxiety Stress Scale - Bilingual Version</div>
 
-    <div class="instructions">
-        <span class="instruction-title">Arahan / Instructions:</span>
-        <p>Sila baca setiap kenyataan di bawah dan pilih jawapan yang paling tepat menerangkan keadaan anda **sepanjang minggu yang lalu**. Tiada jawapan betul atau salah.</p>
-        <p><em>Please read each statement and select the answer which best describes your state **over the past week**. There are no right or wrong answers.</em></p>
-        
-        <div class="scale-info">
-            <strong>Skala Pilihan / Rating Scale:</strong><br>
-            0 = Tidak langsung / <em>Did not apply to me at all</em><br>
-            1 = Sedikit atau jarang-jarang / <em>Applied to me to some degree, or some of the time</em><br>
-            2 = Banyak atau kerap / <em>Applied to me to a considerable degree, or a good part of time</em><br>
-            3 = Sangat kerap / <em>Applied to me very much, or most of the time</em>
-        </div>
-    </div>
-
     <form id="dassForm">
+        <div class="section-title">Bahagian A: Maklumat Peribadi / Personal Information</div>
+        
+        <div class="form-group">
+            <label for="Nama">Nama Penuh <span>/ Full Name</span>:</label>
+            <input type="text" id="Nama" name="Nama" class="form-control" required>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="Emel">Alamat Emel <span>/ Email Address</span>:</label>
+                <input type="email" id="Emel" name="Emel" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="NoTelefon">No. Telefon <span>/ Contact Number</span>:</label>
+                <input type="tel" id="NoTelefon" name="NoTelefon" class="form-control" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="PusatTanggungjawab">Pusat Tanggungjawab (PTJ) <span>/ Department</span>:</label>
+                <input type="text" id="PusatTanggungjawab" name="PusatTanggungjawab" class="form-control" placeholder="Contoh: Jabatan Sumber Manusia" required>
+            </div>
+            <div class="form-group">
+                <label for="Jantina">Jantina <span>/ Gender</span>:</label>
+                <select id="Jantina" name="Jantina" class="form-control" required>
+                    <option value="">-- Sila Pilih / Please Select --</option>
+                    <option value="Lelaki">Lelaki / Male</option>
+                    <option value="Perempuan">Perempuan / Female</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="SkimGred">Skim & Gred Jawatan <span>/ Scheme & Grade</span>:</label>
+                <input type="text" id="SkimGred" name="SkimGred" class="form-control" placeholder="Contoh: F41 / N19" required>
+            </div>
+            <div class="form-group">
+                <label for="Jawatan">Nama Jawatan <span>/ Job Title</span>:</label>
+                <input type="text" id="Jawatan" name="Jawatan" class="form-control" placeholder="Contoh: Pegawai Teknologi Maklumat" required>
+            </div>
+        </div>
+
+        <div class="section-title">Bahagian B: Saringan DASS-21 / Screening Section</div>
+
+        <div class="instructions">
+            <span class="instruction-title">Arahan / Instructions:</span>
+            <p>Sila baca setiap kenyataan di bawah dan pilih jawapan yang paling tepat menerangkan keadaan anda **sepanjang minggu yang lalu**. Tiada jawapan betul atau salah.</p>
+            <p><em>Please read each statement and select the answer which best describes your state **over the past week**. There are no right or wrong answers.</em></p>
+            
+            <div class="scale-info">
+                <strong>Skala Pilihan / Rating Scale:</strong><br>
+                0 = Tidak langsung / <em>Did not apply to me at all</em><br>
+                1 = Sedikit atau jarang-jarang / <em>Applied to me to some degree, or some of the time</em><br>
+                2 = Banyak atau kerap / <em>Applied to me to a considerable degree, or a good part of time</em><br>
+                3 = Sangat kerap / <em>Applied to me very much, or most of the time</em>
+            </div>
+        </div>
+
         <div id="questionsContainer"></div>
 
+        <input type="hidden" id="SkorStress" name="SkorStress">
+        <input type="hidden" id="TahapStress" name="TahapStress">
+        <input type="hidden" id="SkorAnxiety" name="SkorAnxiety">
+        <input type="hidden" id="TahapAnxiety" name="TahapAnxiety">
+        <input type="hidden" id="SkorDepression" name="SkorDepression">
+        <input type="hidden" id="TahapDepression" name="TahapDepression">
+
         <div class="btn-container">
-            <button type="button" class="btn-submit" onclick="calculateDASS()">Kira Skor / Calculate Score</button>
+            <button type="button" id="submitBtn" class="btn-submit" onclick="processForm()">Kira Skor & Simpan / Calculate & Submit</button>
         </div>
     </form>
 
@@ -196,28 +298,28 @@
         <div class="result-grid">
             <div>
                 <h3>Stres / Stress</h3>
-                <div id="scoreStress" class="result-box">0</div>
+                <div id="boxStress" class="result-box">0</div>
             </div>
             <div>
                 <h3>Anksieti / Anxiety</h3>
-                <div id="scoreAnxiety" class="result-box">0</div>
+                <div id="boxAnxiety" class="result-box">0</div>
             </div>
             <div>
                 <h3>Kemurungan / Depression</h3>
-                <div id="scoreDepression" class="result-box">0</div>
+                <div id="boxDepression" class="result-box">0</div>
             </div>
         </div>
         
         <div class="disclaimer">
-            <strong>Penafian / Disclaimer:</strong> Ujian saringan ini adalah sebagai panduan am sahaja dan **bukan** diagnosis klinikal rasmi. Jika anda mengalami gangguan emosi yang berpanjangan, sila rujuk kepada pakar perubatan, kaunselor, atau pakar psikologi berdekatan.
-            <br><em>This screening tool is for general guidance only and is **not** a formal clinical diagnosis. If you are experiencing prolonged emotional distress, please consult a medical professional, counselor, or psychologist.</em>
+            <strong>Penafian / Disclaimer:</strong> Ujian saringan ini adalah sebagai panduan am sahaja dan **bukan** diagnosis klinikal rasmi. Rekod anda telah disimpan dengan selamat untuk tindakan pentadbiran.
         </div>
     </div>
 </div>
 
 <script>
-    // Data Soalan DASS-21
-    // S = Stress, A = Anxiety, D = Depression
+    // URL Google Apps Script Web App anda
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzYdT95G5ypcZzQP5ZU4CLBBr3W6Uxln3-NGQ-8oln3VM45Qrb83Nc_9FhhEf9TR5sKgw/exec";
+
     const questions = [
         { id: 1, type: 'S', bm: "Saya rasa susah untuk bertenang", en: "I found myself getting upset by quite trivial things" },
         { id: 2, type: 'A', bm: "Saya sedar mulut saya terasa kering", en: "I was aware of dryness of my mouth" },
@@ -242,7 +344,7 @@
         { id: 21, type: 'D', bm: "Saya rasa hidup ini tidak bermakna lagi", en: "I felt that life was meaningless" }
     ];
 
-    // Bina senarai soalan ke dalam HTML
+    // Bina soalan ke HTML
     const container = document.getElementById('questionsContainer');
     questions.forEach((q, index) => {
         const qHtml = `
@@ -262,30 +364,29 @@
                     <label class="option-label" for="q${q.id}_2">2<br>Kerap / Often</label>
                     
                     <input type="radio" name="q${q.id}" id="q${q.id}_3" value="3">
-                    <label class="option-label" for="q${q.id}_3">3<br>Sangat Kerap / Almost Always</label>
+                    <label class="option-label" for="q${q.id}_3">3<br>Sangat Kerap / Always</label>
                 </div>
             </div>
         `;
         container.insertAdjacentHTML('beforeend', qHtml);
     });
 
-    // Klasifikasi Tahap (Skor DASS-21 perlu didarab 2 untuk menyamai DASS-42)
     function getStatus(score, type) {
-        if (type === 'D') { // Depression
+        if (type === 'D') {
             if (score <= 9) return { text: "Normal", class: "normal" };
             if (score <= 13) return { text: "Ringan / Mild", class: "mild" };
             if (score <= 20) return { text: "Sederhana / Moderate", class: "moderate" };
             if (score <= 27) return { text: "Teruk / Severe", class: "severe" };
             return { text: "Sangat Teruk / Extremely Severe", class: "extremely-severe" };
         }
-        if (type === 'A') { // Anxiety
+        if (type === 'A') {
             if (score <= 7) return { text: "Normal", class: "normal" };
             if (score <= 9) return { text: "Ringan / Mild", class: "mild" };
             if (score <= 14) return { text: "Sederhana / Moderate", class: "moderate" };
             if (score <= 19) return { text: "Teruk / Severe", class: "severe" };
             return { text: "Sangat Teruk / Extremely Severe", class: "extremely-severe" };
         }
-        if (type === 'S') { // Stress
+        if (type === 'S') {
             if (score <= 14) return { text: "Normal", class: "normal" };
             if (score <= 18) return { text: "Ringan / Mild", class: "mild" };
             if (score <= 25) return { text: "Sederhana / Moderate", class: "moderate" };
@@ -294,48 +395,78 @@
         }
     }
 
-    function calculateDASS() {
+    function processForm() {
         let form = document.getElementById('dassForm');
         
-        // Semak jika ada soalan yang belum dijawab
         if (!form.checkValidity()) {
-            alert("Sila jawab semua soalan sebelum mengira skor. / Please answer all questions before calculating score.");
+            alert("Sila lengkapkan maklumat peribadi dan jawab SEMUA soalan. / Please fill in all info and answer ALL questions.");
             form.reportValidity();
             return;
         }
 
-        let depressionScore = 0;
-        let anxietyScore = 0;
-        let stressScore = 0;
+        document.getElementById('submitBtn').disabled = true;
+        document.getElementById('submitBtn').innerText = "Menghantar... / Submitting...";
+
+        let rawD = 0, rawA = 0, rawS = 0;
 
         questions.forEach(q => {
-            let selectedValue = parseInt(document.querySelector(`input[name="q${q.id}"]:checked`).value);
-            if (q.type === 'D') depressionScore += selectedValue;
-            if (q.type === 'A') anxietyScore += selectedValue;
-            if (q.type === 'S') stressScore += selectedValue;
+            let val = parseInt(document.querySelector(`input[name="q${q.id}"]:checked`).value);
+            if (q.type === 'D') rawD += val;
+            if (q.type === 'A') rawA += val;
+            if (q.type === 'S') rawS += val;
         });
 
-        // Nota: Skor DASS-21 perlu didarab 2 mengikut standard manual DASS
-        let finalD = depressionScore * 2;
-        let finalA = anxietyScore * 2;
-        let finalS = stressScore * 2;
+        let finalD = rawD * 2;
+        let finalA = rawA * 2;
+        let finalS = rawS * 2;
 
         let statusD = getStatus(finalD, 'D');
         let statusA = getStatus(finalA, 'A');
         let statusS = getStatus(finalS, 'S');
 
-        // Papar keputusan
-        displayResult('scoreStress', finalS, statusS);
-        displayResult('scoreAnxiety', finalA, statusA);
-        displayResult('scoreDepression', finalD, statusD);
+        // Set nilai ke input tersembunyi (hidden input) untuk dihantar ke Google Sheets
+        document.getElementById('SkorStress').value = finalS;
+        document.getElementById('TahapStress').value = statusS.text;
+        document.getElementById('SkorAnxiety').value = finalA;
+        document.getElementById('TahapAnxiety').value = statusA.text;
+        document.getElementById('SkorDepression').value = finalD;
+        document.getElementById('TahapDepression').value = statusD.text;
 
-        let resultDiv = document.getElementById('result');
-        resultDiv.style.display = 'block';
-        resultDiv.scrollIntoView({ behavior: 'smooth' });
+        // Paparkan pada kotak keputusan di skrin pengguna
+        updateBox('boxStress', finalS, statusS);
+        updateBox('boxAnxiety', finalA, statusA);
+        updateBox('boxDepression', finalD, statusD);
+
+        // Hantar data ke Google Sheets menggunakan AJAX (Fetch)
+        let formData = new FormData(form);
+        let searchParams = new URLSearchParams();
+        for (const pair of formData.entries()) {
+            searchParams.append(pair[0], pair[1]);
+        }
+
+        fetch(SCRIPT_URL, {
+            method: 'POST',
+            body: searchParams,
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+        })
+        .then(response => {
+            document.getElementById('result').style.display = 'block';
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+            alert("Data berjaya disimpan! Terima kasih. / Data successfully saved! Thank you.");
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert("Keputusan dikira tetapi gagal disimpan ke Google Sheet. Sila hubungi pentadbir.");
+            document.getElementById('result').style.display = 'block';
+        })
+        .finally(() => {
+            document.getElementById('submitBtn').disabled = false;
+            document.getElementById('submitBtn').innerText = "Kira Skor & Simpan / Calculate & Submit";
+        });
     }
 
-    function displayResult(elementId, score, status) {
-        let el = document.getElementById(elementId);
+    function updateBox(id, score, status) {
+        let el = document.getElementById(id);
         el.className = "result-box " + status.class;
         el.innerHTML = `${score} <br><span style="font-size:0.8em;">${status.text}</span>`;
     }
