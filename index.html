@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujian DASS-21 (Dwi-Bahasa)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+        .instructions {
+            background-color: #e8f4f8;
+            border-left: 5px solid #2980b9;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+        }
+        .instruction-title {
+            font-weight: bold;
+            color: #2980b9;
+        }
+        .scale-info {
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+        .question-block {
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .en-text {
+            color: #7f8c8d;
+            font-weight: normal;
+            font-style: italic;
+            display: block;
+            font-size: 0.95em;
+            margin-top: 2px;
+        }
+        .options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        @media (max-width: 600px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+        .option-label {
+            background: #f8f9fa;
+            border: 1px solid #dcdde1;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 0.9em;
+            transition: all 0.2s ease;
+        }
+        .option-label:hover {
+            background: #e1b12c;
+            color: white;
+            border-color: #e1b12c;
+        }
+        .options input[type="radio"] {
+            display: none;
+        }
+        .options input[type="radio"]:checked + .option-label {
+            background: #27ae60;
+            color: white;
+            border-color: #27ae60;
+            font-weight: bold;
+        }
+        .btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .btn-submit {
+            background-color: #2980b9;
+            color: white;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background 0.2s;
+        }
+        .btn-submit:hover {
+            background-color: #3498db;
+        }
+        #result {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 8px;
+            display: none;
+        }
+        .result-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            text-align: center;
+        }
+        @media (max-width: 600px) {
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .result-box {
+            padding: 15px;
+            border-radius: 6px;
+            color: white;
+            font-weight: bold;
+        }
+        .disclaimer {
+            margin-top: 25px;
+            font-size: 0.85em;
+            color: #7f8c8d;
+            text-align: justify;
+            border-top: 1px dashed #ccc;
+            padding-top: 15px;
+        }
+        /* Status Colors */
+        .normal { background-color: #2ecc71; }
+        .mild { background-color: #f1c40f; color: #333 !important; }
+        .moderate { background-color: #e67e22; }
+        .severe { background-color: #e74c3c; }
+        .extremely-severe { background-color: #9b59b6; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Saringan Kesihatan Mental (DASS-21)</h1>
+    <div class="subtitle">Depression Anxiety Stress Scale - Bilingual Version</div>
+
+    <div class="instructions">
+        <span class="instruction-title">Arahan / Instructions:</span>
+        <p>Sila baca setiap kenyataan di bawah dan pilih jawapan yang paling tepat menerangkan keadaan anda **sepanjang minggu yang lalu**. Tiada jawapan betul atau salah.</p>
+        <p><em>Please read each statement and select the answer which best describes your state **over the past week**. There are no right or wrong answers.</em></p>
+        
+        <div class="scale-info">
+            <strong>Skala Pilihan / Rating Scale:</strong><br>
+            0 = Tidak langsung / <em>Did not apply to me at all</em><br>
+            1 = Sedikit atau jarang-jarang / <em>Applied to me to some degree, or some of the time</em><br>
+            2 = Banyak atau kerap / <em>Applied to me to a considerable degree, or a good part of time</em><br>
+            3 = Sangat kerap / <em>Applied to me very much, or most of the time</em>
+        </div>
+    </div>
+
+    <form id="dassForm">
+        <div id="questionsContainer"></div>
+
+        <div class="btn-container">
+            <button type="button" class="btn-submit" onclick="calculateDASS()">Kira Skor / Calculate Score</button>
+        </div>
+    </form>
+
+    <div id="result">
+        <div class="result-title">Keputusan / Results</div>
+        <div class="result-grid">
+            <div>
+                <h3>Stres / Stress</h3>
+                <div id="scoreStress" class="result-box">0</div>
+            </div>
+            <div>
+                <h3>Anksieti / Anxiety</h3>
+                <div id="scoreAnxiety" class="result-box">0</div>
+            </div>
+            <div>
+                <h3>Kemurungan / Depression</h3>
+                <div id="scoreDepression" class="result-box">0</div>
+            </div>
+        </div>
+        
+        <div class="disclaimer">
+            <strong>Penafian / Disclaimer:</strong> Ujian saringan ini adalah sebagai panduan am sahaja dan **bukan** diagnosis klinikal rasmi. Jika anda mengalami gangguan emosi yang berpanjangan, sila rujuk kepada pakar perubatan, kaunselor, atau pakar psikologi berdekatan.
+            <br><em>This screening tool is for general guidance only and is **not** a formal clinical diagnosis. If you are experiencing prolonged emotional distress, please consult a medical professional, counselor, or psychologist.</em>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Data Soalan DASS-21
+    // S = Stress, A = Anxiety, D = Depression
+    const questions = [
+        { id: 1, type: 'S', bm: "Saya rasa susah untuk bertenang", en: "I found myself getting upset by quite trivial things" },
+        { id: 2, type: 'A', bm: "Saya sedar mulut saya terasa kering", en: "I was aware of dryness of my mouth" },
+        { id: 3, type: 'D', bm: "Saya seolah-olah tidak dapat mengalami perasaan positif sama sekali", en: "I couldn't seem to experience any positive feeling at all" },
+        { id: 4, type: 'A', bm: "Saya mengalami kesukaran bernafas (contohnya: bernafas terlalu cepat, tercengap-cengap)", en: "I experienced breathing difficulty (e.g. excessively rapid breathing, breathlessness in the absence of physical exertion)" },
+        { id: 5, type: 'D', bm: "Saya rasa tidak bermaya untuk memulakan sesuatu perkara", en: "I just couldn't seem to get going" },
+        { id: 6, type: 'S', bm: "Saya cenderung bertindak secara keterlaluan dalam sesuatu keadaan", en: "I tended to over-react to situations" },
+        { id: 7, type: 'A', bm: "Saya rasa gementar (contohnya: tangan menggigil)", en: "I had a feeling of shakiness (e.g. legs going to give way)" },
+        { id: 8, type: 'S', bm: "Saya rasa saya menggunakan banyak tenaga dalam keadaan gelisah", en: "I found it difficult to relax" },
+        { id: 9, type: 'A', bm: "Saya bimbang tentang keadaan di mana saya mungkin menjadi panik dan melakukan perkara yang memalukan diri sendiri", en: "I was worried about situations in which I might panic and make a fool of myself" },
+        { id: 10, type: 'D', bm: "Saya rasa saya tidak mempunyai apa-apa untuk diharapkan (masa depan suram)", en: "I felt that I had nothing to look forward to" },
+        { id: 11, type: 'S', bm: "Saya dapati saya mudah runsing", en: "I found myself getting agitated" },
+        { id: 12, type: 'S', bm: "Saya rasa sukar untuk bertenang", en: "I felt that I was using a lot of nervous energy" },
+        { id: 13, type: 'D', bm: "Saya rasa sedih dan murung", en: "I felt down-hearted and blue" },
+        { id: 14, type: 'S', bm: "Saya tidak dapat bertoleransi dengan sebarang perkara yang menghalang saya daripada meneruskan apa yang saya lakukan", en: "I was intolerant of anything that kept me from getting on with what I was doing" },
+        { id: 15, type: 'A', bm: "Saya rasa hampir menjadi panik", en: "I felt I was close to panic" },
+        { id: 16, type: 'D', bm: "Saya tidak bersemangat tentang apa-apa pun", en: "I was unable to become enthusiastic about anything" },
+        { id: 17, type: 'D', bm: "Saya rasa diri saya tidak berharga", en: "I felt I wasn't worth much as a person" },
+        { id: 18, type: 'S', bm: "Saya rasa saya mudah tersinggung", en: "I felt that I was rather touchy" },
+        { id: 19, type: 'A', bm: "Saya sedar degupan jantung saya walaupun tidak melakukan senaman fizikal (contohnya: rasa jantung berdegup laju)", en: "I was aware of the action of my heart in the absence of physical exertion (e.g. sense of heart rate increase, heart skipping a beat)" },
+        { id: 20, type: 'A', bm: "Saya rasa takut tanpa sebab yang munasabah", en: "I felt scared without any good reason" },
+        { id: 21, type: 'D', bm: "Saya rasa hidup ini tidak bermakna lagi", en: "I felt that life was meaningless" }
+    ];
+
+    // Bina senarai soalan ke dalam HTML
+    const container = document.getElementById('questionsContainer');
+    questions.forEach((q, index) => {
+        const qHtml = `
+            <div class="question-block">
+                <div class="question-text">
+                    ${index + 1}. ${q.bm}
+                    <span class="en-text">${q.en}</span>
+                </div>
+                <div class="options">
+                    <input type="radio" name="q${q.id}" id="q${q.id}_0" value="0" required>
+                    <label class="option-label" for="q${q.id}_0">0<br>Tidak langsung / Never</label>
+                    
+                    <input type="radio" name="q${q.id}" id="q${q.id}_1" value="1">
+                    <label class="option-label" for="q${q.id}_1">1<br>Jarang / Sometimes</label>
+                    
+                    <input type="radio" name="q${q.id}" id="q${q.id}_2" value="2">
+                    <label class="option-label" for="q${q.id}_2">2<br>Kerap / Often</label>
+                    
+                    <input type="radio" name="q${q.id}" id="q${q.id}_3" value="3">
+                    <label class="option-label" for="q${q.id}_3">3<br>Sangat Kerap / Almost Always</label>
+                </div>
+            </div>
+        `;
+        container.insertAdjacentHTML('beforeend', qHtml);
+    });
+
+    // Klasifikasi Tahap (Skor DASS-21 perlu didarab 2 untuk menyamai DASS-42)
+    function getStatus(score, type) {
+        if (type === 'D') { // Depression
+            if (score <= 9) return { text: "Normal", class: "normal" };
+            if (score <= 13) return { text: "Ringan / Mild", class: "mild" };
+            if (score <= 20) return { text: "Sederhana / Moderate", class: "moderate" };
+            if (score <= 27) return { text: "Teruk / Severe", class: "severe" };
+            return { text: "Sangat Teruk / Extremely Severe", class: "extremely-severe" };
+        }
+        if (type === 'A') { // Anxiety
+            if (score <= 7) return { text: "Normal", class: "normal" };
+            if (score <= 9) return { text: "Ringan / Mild", class: "mild" };
+            if (score <= 14) return { text: "Sederhana / Moderate", class: "moderate" };
+            if (score <= 19) return { text: "Teruk / Severe", class: "severe" };
+            return { text: "Sangat Teruk / Extremely Severe", class: "extremely-severe" };
+        }
+        if (type === 'S') { // Stress
+            if (score <= 14) return { text: "Normal", class: "normal" };
+            if (score <= 18) return { text: "Ringan / Mild", class: "mild" };
+            if (score <= 25) return { text: "Sederhana / Moderate", class: "moderate" };
+            if (score <= 33) return { text: "Teruk / Severe", class: "severe" };
+            return { text: "Sangat Teruk / Extremely Severe", class: "extremely-severe" };
+        }
+    }
+
+    function calculateDASS() {
+        let form = document.getElementById('dassForm');
+        
+        // Semak jika ada soalan yang belum dijawab
+        if (!form.checkValidity()) {
+            alert("Sila jawab semua soalan sebelum mengira skor. / Please answer all questions before calculating score.");
+            form.reportValidity();
+            return;
+        }
+
+        let depressionScore = 0;
+        let anxietyScore = 0;
+        let stressScore = 0;
+
+        questions.forEach(q => {
+            let selectedValue = parseInt(document.querySelector(`input[name="q${q.id}"]:checked`).value);
+            if (q.type === 'D') depressionScore += selectedValue;
+            if (q.type === 'A') anxietyScore += selectedValue;
+            if (q.type === 'S') stressScore += selectedValue;
+        });
+
+        // Nota: Skor DASS-21 perlu didarab 2 mengikut standard manual DASS
+        let finalD = depressionScore * 2;
+        let finalA = anxietyScore * 2;
+        let finalS = stressScore * 2;
+
+        let statusD = getStatus(finalD, 'D');
+        let statusA = getStatus(finalA, 'A');
+        let statusS = getStatus(finalS, 'S');
+
+        // Papar keputusan
+        displayResult('scoreStress', finalS, statusS);
+        displayResult('scoreAnxiety', finalA, statusA);
+        displayResult('scoreDepression', finalD, statusD);
+
+        let resultDiv = document.getElementById('result');
+        resultDiv.style.display = 'block';
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function displayResult(elementId, score, status) {
+        let el = document.getElementById(elementId);
+        el.className = "result-box " + status.class;
+        el.innerHTML = `${score} <br><span style="font-size:0.8em;">${status.text}</span>`;
+    }
+</script>
+
+</body>
+</html>
